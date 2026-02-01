@@ -1,0 +1,5 @@
+[project]
+name = "mavlink-faker"
+version = "0.0.1"
+requires-python = ">=3.12"
+dependencies = ["pymavlink>=2.4"]

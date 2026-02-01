@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>MissionPlanner (Electron MVP)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 16px; }
+      pre { background: #111; color: #eee; padding: 12px; border-radius: 8px; overflow: auto; }
+      .row { display: flex; gap: 12px; flex-wrap: wrap; }
+      .card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; min-width: 280px; }
+      .kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 10px; }
+      .muted { color: #666; }
+    </style>
+  </head>
+  <body>
+    <h2>MissionPlanner MVP</h2>
+    <div class="muted" id="endpoint"></div>
+
+    <div class="row">
+      <div class="card">
+        <h3>Vehicle</h3>
+        <div class="kv">
+          <div>connected</div><div id="connected">-</div>
+          <div>sysid/compid</div><div id="ids">-</div>
+          <div>battery</div><div id="bat">-</div>
+          <div>lat/lon</div><div id="pos">-</div>
+          <div>alt</div><div id="alt">-</div>
+        </div>
+      </div>
+
+      <div class="card" style="flex: 1 1 420px;">
+        <h3>Raw state</h3>
+        <pre id="raw">{}</pre>
+      </div>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

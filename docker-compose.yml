@@ -1,0 +1,21 @@
+services:
+  gcs-core:
+    build: ./services/gcs-core
+    environment:
+      # gcs-core が接続する MAVLink 入力（faker が送ってくる）
+      MAVLINK_ENDPOINT: "udp:0.0.0.0:14550"
+      WS_PUSH_HZ: "10"
+    ports:
+      - "8000:8000"   # HTTP
+      - "8001:8001"   # WS
+    restart: unless-stopped
+
+  mavlink-faker:
+    build: ./services/mavlink-faker
+    environment:
+      TARGET_HOST: "gcs-core"
+      TARGET_PORT: "14550"
+      RATE_HZ: "10"
+    depends_on:
+      - gcs-core
+    restart: unless-stopped
